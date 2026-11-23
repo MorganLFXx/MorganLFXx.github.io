@@ -1,0 +1,240 @@
+/* ═══════════════════════════════════════════════════════════════════════
+ *  data.js — 页面唯一的内容源
+ *
+ *  想改内容，只改这个文件。规则很简单：
+ *    · 某个模块 items 是空数组 / show: false  → 该模块和它的导航项一起消失
+ *    · 想换模块顺序 → 改 sections.order
+ *    · 文字里可以写 HTML（<a> <b> <i> 等），渲染时按 HTML 处理
+ * ═══════════════════════════════════════════════════════════════════════ */
+
+window.SITE_DATA = {
+
+  /* ── 站点级设置 ──────────────────────────────────────────────────── */
+  site: {
+    title: 'Hongkai Zhou (周宏锴) — Nanjing University',
+    description: 'Hongkai Zhou is a Master\'s student at the Software Institute, Nanjing University. ' +
+                 'His research interests include data synthesis and evaluation for large language models, ' +
+                 'and the interpretability of large language models.',
+    accent: '#3b82f6',          // 主色，改这一个值即可换整站配色
+    accent2: '#8b5cf6',         // 渐变的第二个颜色
+    width: 1180,                // 版心最大宽度(px)
+    footer: '© 2026 Hongkai Zhou · Built with plain HTML/CSS/JS, hosted on GitHub Pages.',
+  },
+
+  /* ── 左栏：个人名片 ─────────────────────────────────────────────── */
+  profile: {
+    /* 暂时不放照片：留空字符串即可，整块头像不会渲染。
+       以后想放：把照片存成 assets/images/me.jpg，这里改成 'assets/images/me.jpg' */
+    avatar: '',
+    name: 'Hongkai Zhou',
+    nameAlt: '周宏锴',
+    title: 'M.Sc. Student in Software Engineering',
+    // 机构几行，数组里每一项渲染成一行
+    affiliations: [
+      { text: 'Software Institute', href: 'https://software.nju.edu.cn' },
+      { text: 'Nanjing University', href: 'https://www.nju.edu.cn' },
+      { text: 'Nanjing, China' },
+    ],
+    // 图标见 index.html 里的 <symbol id="i-*">：i-mail i-github i-scholar
+    // i-linkedin i-x i-orcid i-cv i-link
+    links: [
+      { icon: 'i-mail',   label: 'Email',  href: 'mailto:hkzhou@smail.nju.edu.cn' },
+      { icon: 'i-github', label: 'GitHub', href: 'https://github.com/MorganLFXx' },
+    ],
+    // 名片下方的 In-page 导航；设成 false 可以整个关掉
+    nav: false,
+  },
+
+  /* ═══════════════════════════════════════════════════════════════════
+   *  正文各模块。show:false 或内容为空 → 自动隐藏
+   *
+   *  ⚠ 当前启用的只有 4 个：about / research / publications / education
+   *    其余 5 个（news / projects / experience / service / honors）
+   *    保留着但 show: false。以后有内容时，把对应的 show 改回 true
+   *    再填 items 即可，导航会自动跟着出现。
+   * ═══════════════════════════════════════════════════════════════════ */
+  sections: {
+
+    /* ── 1. 自我介绍 ─────────────────────────────────────────────── */
+    about: {
+      show: true,
+      title: 'Biography',
+      /* 每一段一个字符串 */
+      paragraphs: [
+        'Hi! I am a first-year Master\'s student at the ' +
+        '<a href="https://software.nju.edu.cn" target="_blank" rel="noopener">Software Institute</a>, ' +
+        '<a href="https://www.nju.edu.cn" target="_blank" rel="noopener">Nanjing University</a>, ' +
+        'advised by <a href="https://yanhuilinju.github.io/" target="_blank" rel="noopener">Prof. Yanhui Li</a>. ' +
+        'I received my B.Eng. degree in Software Engineering from Nanjing University in June 2026, ' +
+        'and stayed on for my Master\'s degree.',
+
+        'I am always happy to talk about research — feel free to reach me at ' +
+        '<a href="mailto:hkzhou@smail.nju.edu.cn">hkzhou@smail.nju.edu.cn</a>.',
+      ],
+    },
+
+    /* ── 2. 动态 ─────────────────────────────────────────────────── */
+    news: {
+      show: false,  // ← 暂时停用，有内容了改回 true
+      title: 'News',
+      /* 折叠前显示多少条，点 “More” 展开全部 */
+      previewCount: 5,
+      items: [
+        { date: '2026.09', html: '<b>ALTER</b> is accepted to NeurIPS 2026 (Evaluations &amp; Datasets Track) as an <b>Oral</b>.' },
+      ],
+    },
+
+    /* ── 3. 研究方向 ─────────────────────────────────────────────── */
+    research: {
+      show: true,
+      title: 'Research Interests',
+      /* 一句话总览，可留空 */
+      lead: '',
+      items: [
+        {
+          /* 原名「数据合成与评测（for LLM）」。可替换的说法还有：
+             Synthetic Data & Benchmarking / Data-Centric Evaluation of LLMs */
+          title: 'Data Synthesis & Evaluation for LLMs',
+          /* 写得泛一些，不绑定具体工作：合成数据既用于训练（提升能力）也用于评测 */
+          desc: 'Generating high-quality data that both trains and evaluates large language models — ' +
+                'improving what they can do, and measuring it in a way that is reliable and comparable.',
+        },
+        {
+          /* 原名「大模型可解释性」。可替换的说法还有：
+             Mechanistic Interpretability / Understanding of LLMs */
+          title: 'Interpretability of Large Language Models',
+          desc: 'Looking inside large language models to understand how they work — what their internal ' +
+                'representations capture, and why they behave the way they do.',
+        },
+      ],
+    },
+
+    /* ── 4. 论文 ─────────────────────────────────────────────────── */
+    publications: {
+      show: true,
+      title: 'Publications',
+      /* 列表末尾的小字注释；留空则不显示 */
+      footnote: '',
+      /* 年份分组；空组自动跳过 */
+      groups: [
+        {
+          year: '2026',
+          items: [
+            {
+              title: "ALTER: An Allen's Algebra-Based Evaluation Framework for Temporal Reasoning of LLMs",
+              authors: [
+                '<b>Hongkai Zhou</b>',
+                '<b>Yanhui Li</b>'
+              ],
+              venue: 'NeurIPS 2026',
+              track: 'Evaluations & Datasets Track',
+              venueFull: 'Conference on Neural Information Processing Systems',
+              note: 'Oral',        // 括号里的备注，比如 "Spotlight" / "Oral"；留空就不显示
+              selected: false,     // true → 标题前显示 ★
+              links: [
+                { label: 'Paper', href: 'https://neurips.cc/virtual/2026/loc/sydney/oral/139266' },
+                { label: 'Code',  href: 'https://github.com/MorganLFXx/Evaluation-Framework-based-Allen-Algebra' },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+
+    /* ── 5. 项目 ─────────────────────────────────────────────────── */
+    projects: {
+      show: false,  // ← 暂时停用，有内容了改回 true
+      title: 'Projects',
+      items: [
+        {
+          title: 'ProjectName: A Tool For Doing Things',
+          desc: '一两句话说明它解决什么问题、规模如何（例如 “支持千万级数据”“1000+ stars”）。',
+          links: [
+            { label: 'GitHub', href: '#' },
+            { label: 'Docs',   href: '#' },
+          ],
+        },
+        {
+          title: 'Another Project',
+          desc: '一两句话说明它解决什么问题。',
+          links: [{ label: 'Demo', href: '#' }],
+        },
+      ],
+    },
+
+    /* ── 6. 实习 / 工作经历 ──────────────────────────────────────── */
+    experience: {
+      show: false,  // ← 暂时停用，有内容了改回 true
+      title: 'Experience',
+      items: [
+        {
+          org: 'Some Company',
+          orgHref: '#',
+          role: 'Research Intern',
+          mentor: 'Mentor: <a href="#">Dr. Someone</a>',
+          period: 'Oct. 2026 – Present',
+          location: 'Hangzhou, China',
+          /* 描述可以是段落字符串，也可以是列表 */
+          bullets: [
+            '做了什么，用了什么方法，取得了什么结果（尽量带数字）。',
+            '另一条工作内容，一行一条，三到四条为宜。',
+          ],
+        },
+        {
+          org: 'Some Lab',
+          role: 'Research Assistant',
+          period: 'Sep. 2023 – Jun. 2024',
+          location: 'Somewhere',
+          bullets: ['一段简短描述。'],
+        },
+      ],
+    },
+
+    /* ── 7. 教育 ─────────────────────────────────────────────────── */
+    education: {
+      show: true,
+      title: 'Education',
+      items: [
+        {
+          org: 'Nanjing University',
+          orgHref: 'https://www.nju.edu.cn',
+          role: 'M.Sc. in Software Engineering',
+          mentor: 'Advisor: <a href="https://yanhuilinju.github.io/" target="_blank" rel="noopener">Prof. Yanhui Li</a>',
+          period: 'Sept. 2026 – Present',
+          location: 'Nanjing, China',
+          bullets: [],
+        },
+        {
+          org: 'Nanjing University',
+          orgHref: 'https://www.nju.edu.cn',
+          role: 'B.Eng. in Software Engineering',
+          period: 'Sept. 2022 – June 2026',
+          location: 'Nanjing, China',
+          bullets: [],
+        },
+      ],
+    },
+
+    /* ── 8. 学术服务 / 助教 ──────────────────────────────────────── */
+    service: {
+      show: false,  // ← 暂时停用，有内容了改回 true
+      title: 'Services',
+      groups: [
+        { label: 'Program Committee / Reviewer', items: ['NeurIPS 2026', 'KDD 2026', 'WWW 2027', 'TKDE'] },
+        { label: 'Teaching Assistant', items: ['Big Data Analytics (Fall 2024)', 'Database Systems (Spring 2025)'] },
+      ],
+    },
+
+    /* ── 9. 荣誉 / 奖学金 ────────────────────────────────────────── */
+    honors: {
+      show: false,  // ← 暂时停用，有内容了改回 true
+      title: 'Honors & Awards',
+      /* 纯列表；每项可以被 <b> 包住关键词 */
+      items: [
+        'National Scholarship, 2026',
+        'Best Paper Award, SomeConf 2025',
+        'Outstanding Graduate, Some University, 2022',
+      ],
+    },
+  },
+};
