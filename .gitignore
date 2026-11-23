@@ -1,9 +1,9 @@
 # 本地预览/截图/自检脚本，不进仓库
 .preview/
 
+# 这只是一份给自己看的说明，不发布
+README.md
+
 # 系统垃圾
 Thumbs.db
 .DS_Store
-
-
-README.md
