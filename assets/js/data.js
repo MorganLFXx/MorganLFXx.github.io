@@ -11,7 +11,7 @@ window.SITE_DATA = {
 
   /* ── 站点级设置 ──────────────────────────────────────────────────── */
   site: {
-    title: 'Hongkai Zhou (周宏锴) — Nanjing University',
+    title: "Hongkai Zhou's Homepage",
     description: 'Hongkai Zhou is a Master\'s student at the Software Institute, Nanjing University. ' +
                  'His research interests include data synthesis and evaluation for large language models, ' +
                  'and the interpretability of large language models.',
