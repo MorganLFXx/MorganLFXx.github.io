@@ -13,7 +13,7 @@ window.SITE_DATA = {
   site: {
     title: "Hongkai Zhou's Homepage",
     description: 'Hongkai Zhou is a Master\'s student at the Software Institute, Nanjing University. ' +
-                 'His research interests include data synthesis and evaluation for large language models, ' +
+                 'His research interests include synthetic data for LLM training and evaluation, ' +
                  'and the interpretability of large language models.',
     accent: '#3b82f6',          // 主色，改这一个值即可换整站配色
     accent2: '#8b5cf6',         // 渐变的第二个颜色
@@ -92,19 +92,16 @@ window.SITE_DATA = {
       lead: '',
       items: [
         {
-          /* 原名「数据合成与评测（for LLM）」。可替换的说法还有：
-             Synthetic Data & Benchmarking / Data-Centric Evaluation of LLMs */
-          title: 'Data Synthesis & Evaluation for LLMs',
-          /* 写得泛一些，不绑定具体工作：合成数据既用于训练（提升能力）也用于评测 */
-          desc: 'Generating high-quality data that both trains and evaluates large language models — ' +
-                'improving what they can do, and measuring it in a way that is reliable and comparable.',
+          /* 原名「数据合成与评测（for LLM）」 */
+          title: 'Synthetic Data for LLM Training and Evaluation',
+          desc: 'Generating high-quality synthetic data to both improve and evaluate large language models, ' +
+                'enhancing what models can do while enabling reliable and comparable measurement of their capabilities.',
         },
         {
-          /* 原名「大模型可解释性」。可替换的说法还有：
-             Mechanistic Interpretability / Understanding of LLMs */
+          /* 原名「大模型可解释性」 */
           title: 'Interpretability of Large Language Models',
-          desc: 'Looking inside large language models to understand how they work — what their internal ' +
-                'representations capture, and why they behave the way they do.',
+          desc: 'Studying the internal representations and computational mechanisms of large language models ' +
+                'to understand how they work and why they behave the way they do.',
         },
       ],
     },
