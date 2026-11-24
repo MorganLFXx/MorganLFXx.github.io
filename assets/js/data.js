@@ -68,6 +68,8 @@ window.SITE_DATA = {
         'I received my B.Eng. degree in Software Engineering from Nanjing University in June 2026, ' +
         'and stayed on for my Master\'s degree.',
 
+        'My research centers on making language models better through data, ' +
+        'and understanding why they work the way they do. ' +
         'I am always happy to talk about research — feel free to reach me at ' +
         '<a href="mailto:hkzhou@smail.nju.edu.cn">hkzhou@smail.nju.edu.cn</a>.',
       ],
