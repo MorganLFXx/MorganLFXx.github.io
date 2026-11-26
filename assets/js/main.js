@@ -57,7 +57,7 @@
   function hasContent(section) {
     if (!section || section.show === false) return false;
     return Object.keys(section).some(function (key) {
-      if (key === 'title' || key === 'show' || key === 'lead' || key === 'previewCount' || key === 'footnote') return false;
+      if (key === 'title' || key === 'show' || key === 'lead' || key === 'previewCount' || key === 'footnote' || key === 'icon') return false;
       var val = section[key];
       if (Array.isArray(val)) return val.length > 0;
       return typeof val === 'string' ? val.trim() !== '' : Boolean(val);
@@ -343,12 +343,15 @@
     if (profile.links && profile.links.length) {
       var links = el('div', { class: 'sidebar__links' });
       profile.links.forEach(function (link) {
-        links.appendChild(el('a', Object.assign({
-          class: 'icon-btn',
+        var attrs = Object.assign({
+          class: 'sidebar__link',
           href: link.href || '#',
           title: link.label || '',
-          'aria-label': link.label || '',
-        }, externalAttrs(link.href)), [icon(link.icon || 'i-link')]));
+        }, externalAttrs(link.href));
+        links.appendChild(el('a', attrs, [
+          el('span', { class: 'sidebar__link-icon' }, [icon(link.icon || 'i-link')]),
+          el('span', { class: 'sidebar__link-text', text: link.label || '' }),
+        ]));
       });
       body.appendChild(links);
     }
@@ -392,7 +395,10 @@
       }
 
       var head = el('div', { class: 'section__head' }, [
-        el('h2', { class: 'section__title', text: data.title || key }),
+        el('h2', { class: 'section__title' }, [
+          data.icon ? el('span', { class: 'section__title-icon' }, [icon(data.icon)]) : null,
+          el('span', { class: 'section__title-text', text: data.title || key }),
+        ]),
       ]);
 
       /* 一句话总览单独成行，放在标题下方（挤在标题右边会把它压成两行） */

@@ -15,8 +15,8 @@ window.SITE_DATA = {
     description: 'Hongkai Zhou is a Master\'s student at the Software Institute, Nanjing University. ' +
                  'His research interests include synthetic data for LLM training and evaluation, ' +
                  'and the interpretability of large language models.',
-    accent: '#3b82f6',          // 主色，改这一个值即可换整站配色
-    accent2: '#8b5cf6',         // 渐变的第二个颜色
+    accent: '#2563eb',          // 主色，改这一个值即可换整站配色
+    accent2: '#7c3aed',         // 渐变的第二个颜色
     width: 1180,                // 版心最大宽度(px)
     footer: '© 2026 Hongkai Zhou · Built with plain HTML/CSS/JS, hosted on GitHub Pages.',
   },
@@ -59,6 +59,7 @@ window.SITE_DATA = {
     about: {
       show: true,
       title: 'Biography',
+      icon: 'i-user',
       /* 每一段一个字符串 */
       paragraphs: [
         'Hi! I am a first-year Master\'s student at the ' +
@@ -79,6 +80,7 @@ window.SITE_DATA = {
     news: {
       show: false,  // ← 暂时停用，有内容了改回 true
       title: 'News',
+      icon: 'i-megaphone',
       /* 折叠前显示多少条，点 “More” 展开全部 */
       previewCount: 5,
       items: [
@@ -90,20 +92,21 @@ window.SITE_DATA = {
     research: {
       show: true,
       title: 'Research Interests',
+      icon: 'i-flask',
       /* 一句话总览，可留空 */
       lead: '',
       items: [
         {
           /* 原名「数据合成与评测（for LLM）」 */
-          title: 'Synthetic Data for LLM Training and Evaluation',
-          desc: 'Generating high-quality synthetic data to both improve and evaluate large language models, ' +
-                'enhancing what models can do while enabling reliable and comparable measurement of their capabilities.',
+          title: 'Data-Centric LLMs',
+          desc: 'Generating high-quality synthetic data for LLM post-training and evaluation' +
+                '—advancing model capabilities while enabling reliable, scalable, and contamination-free capability measurement.',
         },
         {
           /* 原名「大模型可解释性」 */
-          title: 'Interpretability of Large Language Models',
-          desc: 'Studying the internal representations and computational mechanisms of large language models ' +
-                'to understand how they work and why they behave the way they do.',
+          title: 'LLM Interpretability',
+          desc: 'Investigating the internal representations and computational mechanisms of large language models '+
+                'to uncover how they encode knowledge, perform reasoning, and drive emergent behaviors.',
         },
       ],
     },
@@ -112,6 +115,7 @@ window.SITE_DATA = {
     publications: {
       show: true,
       title: 'Publications',
+      icon: 'i-book',
       /* 列表末尾的小字注释；留空则不显示 */
       footnote: '',
       /* 年份分组；空组自动跳过 */
@@ -144,6 +148,7 @@ window.SITE_DATA = {
     projects: {
       show: false,  // ← 暂时停用，有内容了改回 true
       title: 'Projects',
+      icon: 'i-code',
       items: [
         {
           title: 'ProjectName: A Tool For Doing Things',
@@ -165,6 +170,7 @@ window.SITE_DATA = {
     experience: {
       show: false,  // ← 暂时停用，有内容了改回 true
       title: 'Experience',
+      icon: 'i-briefcase',
       items: [
         {
           org: 'Some Company',
@@ -193,6 +199,7 @@ window.SITE_DATA = {
     education: {
       show: true,
       title: 'Education',
+      icon: 'i-cap',
       items: [
         {
           org: 'Nanjing University',
@@ -218,6 +225,7 @@ window.SITE_DATA = {
     service: {
       show: false,  // ← 暂时停用，有内容了改回 true
       title: 'Services',
+      icon: 'i-users',
       groups: [
         { label: 'Program Committee / Reviewer', items: ['NeurIPS 2026', 'KDD 2026', 'WWW 2027', 'TKDE'] },
         { label: 'Teaching Assistant', items: ['Big Data Analytics (Fall 2024)', 'Database Systems (Spring 2025)'] },
@@ -228,6 +236,7 @@ window.SITE_DATA = {
     honors: {
       show: false,  // ← 暂时停用，有内容了改回 true
       title: 'Honors & Awards',
+      icon: 'i-award',
       /* 纯列表；每项可以被 <b> 包住关键词 */
       items: [
         'National Scholarship, 2026',
