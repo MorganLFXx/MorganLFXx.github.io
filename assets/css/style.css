@@ -444,24 +444,44 @@ code {
 .about a:hover { text-decoration-color: var(--accent); }
 
 /* Biography 内嵌的研究方向：小标题 + 短句，明显从属于正文 */
-.about__research { margin-top: 1.5rem; }
+.about__research { margin-top: 1.6rem; }
 .about__research-title {
-  font-size: .82rem;
+  font-size: .95rem;
   font-weight: 600;
-  letter-spacing: .1em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--text-mute);
-  margin-bottom: .7rem;
+  margin-bottom: .85rem;
 }
-.about__research .research-list { gap: .75rem; }
-.about__research .research-item { border: none; padding-left: 0; }
+.about__research .research-list {
+  gap: .95rem;
+  counter-reset: research-item;
+}
+.about__research .research-item {
+  border: none;
+  padding-left: 0;
+  counter-increment: research-item;
+}
 .about__research .research-item__title {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.02rem;
+  font-size: 1.04rem;
   font-weight: 600;
-  margin-bottom: .1rem;
+  margin-bottom: .22rem;
 }
-.about__research .research-item__desc { font-size: .93rem; }
+/* 编号：1. / 2. …，灰色衬线，与标题同一行 */
+.about__research .research-item__title::before {
+  content: counter(research-item) ".";
+  font-family: var(--font-mono);
+  font-size: .82em;
+  font-weight: 500;
+  color: var(--text-mute);
+  margin-right: .5em;
+}
+.about__research .research-item__desc {
+  font-size: .93rem;
+  line-height: 1.62;
+  padding-left: 1.35em;
+}
 
 /* 6.2 News */
 .news-list { list-style: none; }

@@ -101,11 +101,11 @@ window.SITE_DATA = {
       items: [
         {
           title: 'Synthetic Data for LLMs',
-          desc: 'I work on synthetic data for post-training and evaluation.',
+          desc: 'Generating high-quality synthetic data for LLM post-training and evaluation—advancing model capabilities while enabling reliable, scalable, and contamination-free capability measurement.',
         },
         {
           title: 'LLM Interpretability',
-          desc: 'I look inside models to see how they represent and reason.',
+          desc: 'Investigating the internal representations and computational mechanisms of large language models to uncover how they encode knowledge, perform reasoning, and drive emergent behaviors.',
         },
       ],
     },
