@@ -15,10 +15,10 @@ window.SITE_DATA = {
     description: 'Hongkai Zhou is a Master\'s student at the Software Institute, Nanjing University. ' +
                  'His research interests include synthetic data for LLM training and evaluation, ' +
                  'and the interpretability of large language models.',
-    accent: '#2563eb',          // 主色，改这一个值即可换整站配色
+    accent: '#1e40af',          // 主色，改这一个值即可换整站配色
     accent2: '#7c3aed',         // 渐变的第二个颜色
     width: 1180,                // 版心最大宽度(px)
-    footer: '© 2026 Hongkai Zhou · Built with plain HTML/CSS/JS, hosted on GitHub Pages.',
+    footer: '© 2026 Hongkai Zhou · Last updated Nov 2026',
   },
 
   /* ── 左栏：个人名片 ─────────────────────────────────────────────── */
@@ -60,6 +60,8 @@ window.SITE_DATA = {
       show: true,
       title: 'Biography',
       icon: 'i-user',
+      /* true → 把 research 模块嵌在 Biography 段落下面（小标题，不单独成节） */
+      embedResearch: true,
       /* 每一段一个字符串 */
       paragraphs: [
         'Hi! I am a first-year Master\'s student at the ' +
@@ -70,9 +72,7 @@ window.SITE_DATA = {
         'and stayed on for my Master\'s degree.',
 
         'My research centers on making language models better through data, ' +
-        'and understanding why they work the way they do. ' +
-        'I am always happy to talk about research — feel free to reach me at ' +
-        '<a href="mailto:hkzhou@smail.nju.edu.cn">hkzhou@smail.nju.edu.cn</a>.',
+        'and understanding why they work the way they do.',
       ],
     },
 
@@ -88,7 +88,10 @@ window.SITE_DATA = {
       ],
     },
 
-    /* ── 3. 研究方向 ─────────────────────────────────────────────── */
+    /* ── 3. 研究方向 ───────────────────────────────────────────────
+     *   show:true 且嵌在 about 里 → 以「小标题 + 短句」的形式出现在
+     *   Biography 段落下方，不单独占一个模块。
+     *   把 about.embedResearch 改成 false，它就会回到独立模块。 */
     research: {
       show: true,
       title: 'Research Interests',
@@ -97,16 +100,12 @@ window.SITE_DATA = {
       lead: '',
       items: [
         {
-          /* 原名「数据合成与评测（for LLM）」 */
-          title: 'Data-Centric LLMs',
-          desc: 'Generating high-quality synthetic data for LLM post-training and evaluation' +
-                '—advancing model capabilities while enabling reliable, scalable, and contamination-free capability measurement.',
+          title: 'Synthetic Data for LLMs',
+          desc: 'I work on synthetic data for post-training and evaluation.',
         },
         {
-          /* 原名「大模型可解释性」 */
           title: 'LLM Interpretability',
-          desc: 'Investigating the internal representations and computational mechanisms of large language models '+
-                'to uncover how they encode knowledge, perform reasoning, and drive emergent behaviors.',
+          desc: 'I look inside models to see how they represent and reason.',
         },
       ],
     },

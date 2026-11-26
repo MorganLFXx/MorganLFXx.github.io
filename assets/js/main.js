@@ -57,7 +57,7 @@
   function hasContent(section) {
     if (!section || section.show === false) return false;
     return Object.keys(section).some(function (key) {
-      if (key === 'title' || key === 'show' || key === 'lead' || key === 'previewCount' || key === 'footnote' || key === 'icon') return false;
+      if (key === 'title' || key === 'show' || key === 'lead' || key === 'previewCount' || key === 'footnote' || key === 'icon' || key === 'embedResearch') return false;
       var val = section[key];
       if (Array.isArray(val)) return val.length > 0;
       return typeof val === 'string' ? val.trim() !== '' : Boolean(val);
@@ -75,6 +75,16 @@
       (data.paragraphs || []).forEach(function (p) {
         wrap.appendChild(el('p', { html: p }));
       });
+
+      /* 把研究方向降级嵌进来：小标题 + 短句，不单独成节 */
+      if (data.embedResearch && sections.research && hasContent(sections.research)) {
+        var r = sections.research;
+        var box = el('div', { class: 'about__research' }, [
+          el('div', { class: 'about__research-title', text: r.title || 'Research Interests' }),
+          RENDERERS.research(r),
+        ]);
+        wrap.appendChild(box);
+      }
       return wrap;
     },
 
@@ -518,6 +528,8 @@
 
     /* 选出有内容的模块（顺序 = data.js 里的书写顺序） */
     var visibleKeys = Object.keys(sections).filter(function (key) {
+      /* research 被嵌进 about 时，不再单独成节 */
+      if (key === 'research' && sections.about && sections.about.embedResearch) return false;
       return hasContent(sections[key]);
     });
 
