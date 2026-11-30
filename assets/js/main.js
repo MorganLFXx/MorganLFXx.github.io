@@ -160,18 +160,20 @@
           var meta = el('div', { class: 'pub-item__meta' });
           (pub.links || []).forEach(function (link) { meta.appendChild(linkChip(link)); });
 
-          /* 会议名 [+ abbr 全称] · Track (Oral)，都合成一行放在会议名位置 */
+          /* 会议名 [+ abbr 全称] + Track，note（如 Oral）单独用高亮标签展示 */
           var venueName = pub.venueFull
             ? '<abbr title="' + pub.venueFull + '">' + (pub.venue || '') + '</abbr>'
             : (pub.venue || '');
-          var venueLine = venueName +
-            (pub.track ? ', ' + pub.track : '') +
-            (pub.note ? ' (' + pub.note + ')' : '');
+          var venueLine = venueName + (pub.track ? ', ' + pub.track : '');
+          var venueNode = (venueLine || pub.note) ? el('div', { class: 'pub-item__venue' }, [
+            venueLine ? el('span', { class: 'pub-item__venue-text', html: venueLine }) : null,
+            pub.note ? el('span', { class: 'tag tag--warm pub-item__note', text: pub.note }) : null,
+          ]) : null;
 
           list.appendChild(el('li', { class: 'pub-item' }, [
             titleRow,
             el('div', { class: 'pub-item__authors', html: (pub.authors || []).join(', ') }),
-            venueLine ? el('div', { class: 'pub-item__venue', html: venueLine }) : null,
+            venueNode,
             (pub.links && pub.links.length) ? meta : null,
           ]));
         });
@@ -311,21 +313,21 @@
   function renderSidebar(visibleKeys) {
     var aside = $('#sidebar');
 
-    /* 头像（加载失败则退回姓名首字母） */
+    /* 头像：有照片则渲染圆形头像；未设置时不渲染占位块 */
     var avatarSrc = profile.avatar;
     if (avatarSrc) {
       var img = el('img', {
         class: 'avatar',
         src: avatarSrc,
-        alt: profile.name ? profile.name + ' 的头像' : '头像',
+        alt: profile.name ? profile.name : 'Avatar',
         loading: 'lazy',
-        width: '168',
-        height: '168',
+        width: '148',
+        height: '148',
       });
       img.addEventListener('error', function () {
         var fallback = el('div', {
           class: 'avatar',
-          style: 'display:grid;place-items:center;font-size:2.4rem;font-weight:600;color:var(--text-mute)',
+          style: 'display:grid;place-items:center;font-size:2.2rem;font-weight:600;color:var(--text-mute)',
           text: (profile.name || '?').trim().charAt(0).toUpperCase(),
         });
         img.replaceWith(fallback);
@@ -335,7 +337,7 @@
 
     var body = el('div', { class: 'sidebar__body' }, [
       el('h1', { class: 'sidebar__name', text: profile.name || '' }),
-      profile.nameAlt ? el('div', { class: 'sidebar__name-alt', text: profile.nameAlt }) : null,
+      profile.nameAlt ? el('div', { class: 'sidebar__name-alt', lang: 'zh-CN', text: profile.nameAlt }) : null,
       profile.title ? el('div', { class: 'sidebar__title', text: profile.title }) : null,
     ]);
 
@@ -515,15 +517,21 @@
   /* ── 启动 ─────────────────────────────────────────────────────────── */
   function init() {
     /* 应用站点级配置 */
-    if (site.title) document.title = site.title;
+    if (site.title) {
+      document.title = site.title;
+      var ogTitle = $('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute('content', site.title);
+    }
     if (site.description) {
       var meta = $('meta[name="description"]') || el('meta', { name: 'description' });
       meta.setAttribute('content', site.description);
       if (!meta.parentNode) document.head.appendChild(meta);
+      var ogDesc = $('meta[property="og:description"]');
+      if (ogDesc) ogDesc.setAttribute('content', site.description);
     }
     var root = document.documentElement.style;
-    if (site.accent) root.setProperty('--accent', site.accent);
-    if (site.accent2) root.setProperty('--accent-2', site.accent2);
+    if (site.accent) root.setProperty('--accent-light', site.accent);
+    if (site.accentDark) root.setProperty('--accent-dark', site.accentDark);
     if (site.width) root.setProperty('--page-w', site.width + 'px');
 
     /* 选出有内容的模块（顺序 = data.js 里的书写顺序） */

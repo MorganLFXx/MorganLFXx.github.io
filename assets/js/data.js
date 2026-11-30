@@ -15,9 +15,9 @@ window.SITE_DATA = {
     description: 'Hongkai Zhou is a Master\'s student at the Software Institute, Nanjing University. ' +
                  'His research interests include synthetic data for LLM training and evaluation, ' +
                  'and the interpretability of large language models.',
-    accent: '#1e40af',          // 主色，改这一个值即可换整站配色
-    accent2: '#7c3aed',         // 渐变的第二个颜色
-    width: 1180,                // 版心最大宽度(px)
+    accent: '#1e40af',          // 浅色模式主色
+    accentDark: '#60a5fa',      // 深色模式主色（保持深底高对比度）
+    width: 1120,                // 版心最大宽度(px)
     footer: '© 2026 Hongkai Zhou · Last updated Nov 2026',
   },
 
@@ -68,11 +68,11 @@ window.SITE_DATA = {
         '<a href="https://software.nju.edu.cn" target="_blank" rel="noopener">Software Institute</a>, ' +
         '<a href="https://www.nju.edu.cn" target="_blank" rel="noopener">Nanjing University</a>, ' +
         'advised by <a href="https://yanhuilinju.github.io/" target="_blank" rel="noopener">Prof. Yanhui Li</a>. ' +
-        'I received my B.Eng. degree in Software Engineering from Nanjing University in June 2026, ' +
-        'and stayed on for my Master\'s degree.',
+        'Previously, I received my B.Eng. in Software Engineering from Nanjing University in June 2026.',
 
         'My research centers on making language models better through data, ' +
-        'and understanding why they work the way they do.',
+        'and understanding why they work the way they do. ' +
+        'Feel free to <a href="mailto:hkzhou@smail.nju.edu.cn">reach out via email</a> if you are interested in discussing LLM synthetic data, evaluation, interpretability, or potential collaborations.',
       ],
     },
 
@@ -101,7 +101,7 @@ window.SITE_DATA = {
       items: [
         {
           title: 'Synthetic Data for LLMs',
-          desc: 'Generating high-quality synthetic data for LLM post-training and evaluation—advancing model capabilities while enabling reliable, scalable, and contamination-free capability measurement.',
+          desc: 'Generating high-quality synthetic data for LLM post-training and evaluation—advancing model capabilities while enabling reliable, scalable, and contamination-free capability measurement (e.g., <a href="#publications">ALTER</a>).',
         },
         {
           title: 'LLM Interpretability',
@@ -126,7 +126,7 @@ window.SITE_DATA = {
               title: "ALTER: An Allen's Algebra-Based Evaluation Framework for Temporal Reasoning of LLMs",
               authors: [
                 '<b>Hongkai Zhou</b>',
-                '<b>Yanhui Li</b>'
+                'Yanhui Li'
               ],
               venue: 'NeurIPS 2026',
               track: 'Evaluations & Datasets Track',
