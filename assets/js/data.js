@@ -100,7 +100,7 @@ window.SITE_DATA = {
       lead: '',
       items: [
         {
-          title: 'Synthetic Data for LLMs',
+          title: 'Synthetic Data for Spatiotemporal Reasoning',
           desc: 'Generating high-quality synthetic data for LLM post-training and evaluation—advancing model capabilities while enabling reliable, scalable, and contamination-free capability measurement (e.g., <a href="#publications">ALTER</a>). A current focus is spatiotemporal reasoning, where synthesis gives verifiable
 ground truth.',
         },
