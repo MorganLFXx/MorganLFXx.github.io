@@ -101,7 +101,8 @@ window.SITE_DATA = {
       items: [
         {
           title: 'Synthetic Data for LLMs',
-          desc: 'Generating high-quality synthetic data for LLM post-training and evaluation—advancing model capabilities while enabling reliable, scalable, and contamination-free capability measurement (e.g., <a href="#publications">ALTER</a>).',
+          desc: 'Generating high-quality synthetic data for LLM post-training and evaluation—advancing model capabilities while enabling reliable, scalable, and contamination-free capability measurement (e.g., <a href="#publications">ALTER</a>). A current focus is spatiotemporal reasoning, where synthesis gives verifiable
+ground truth.',
         },
         {
           title: 'LLM Interpretability',
