@@ -101,7 +101,7 @@ window.SITE_DATA = {
       items: [
         {
           title: 'Post-Training & Evaluation for MLLMs',
-          desc: 'Advancing physical-world understanding and reasoning in MLLMs and multimodal agents through verifiable post-training and evaluation (e.g., <a href="#publications">ALTER</a>). Specifically, I explore how to bridge foundation models' strengths in symbolic reasoning, formal logic, and programming to real-world visual and physical dynamics, leveraging formally grounded synthetic data as a scalable source of supervision.',
+          desc: `Advancing physical-world understanding and reasoning in MLLMs and multimodal agents through verifiable post-training and evaluation (e.g., <a href="#publications">ALTER</a>). Specifically, I explore how to bridge foundation models' strengths in symbolic reasoning, formal logic, and programming to real-world visual and physical dynamics, leveraging formally grounded synthetic data as a scalable source of supervision.`,
         },
         {
           title: 'LLM Interpretability',
