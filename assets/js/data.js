@@ -100,8 +100,8 @@ window.SITE_DATA = {
       lead: '',
       items: [
         {
-          title: 'Synthetic Data for Spatiotemporal Reasoning',
-          desc: 'Generating high-quality synthetic data for LLM post-training and evaluation—advancing model capabilities while enabling reliable, scalable, and contamination-free capability measurement (e.g., <a href="#publications">ALTER</a>). A current focus is spatiotemporal reasoning, where synthesis gives verifiable ground truth.',
+          title: 'Post-Training & Evaluation for MLLMs',
+          desc: "Advancing physical-world understanding and reasoning in MLLMs and multimodal agents through verifiable post-training and evaluation (e.g., <a href="#publications">ALTER</a>). Specifically, I explore how to bridge foundation models' strengths in symbolic reasoning, formal logic, and programming to real-world visual and physical dynamics, leveraging formally grounded synthetic data as a scalable source of supervision.",
         },
         {
           title: 'LLM Interpretability',
